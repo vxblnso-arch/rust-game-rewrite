@@ -1,3 +1,6 @@
+use super::Class::{Class, ClassType};
+use crate::data::Weapon::WeaponType;
+
 pub const CLASSES: &[Class] = &[
     Class::new(
         "Swordmaster",
@@ -66,7 +69,7 @@ pub const CLASSES: &[Class] = &[
     Class::new(
         "Monk",
         ClassType::Monk,
-        &[], // Replaces NULL, 0
+        &[], 
         500,
         0,
         10,
