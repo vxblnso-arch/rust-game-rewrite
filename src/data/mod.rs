@@ -6,3 +6,6 @@ pub use weapons::*;
 
 mod armor;
 pub use armor::*;
+
+mod classes;
+pub use classes::*;
