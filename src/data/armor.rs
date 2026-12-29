@@ -90,6 +90,6 @@ impl fmt::Display for Armor {
             ArmorType::Light => write!(f, "Light Armor"),
             ArmorType::Medium => write!(f, "Medium Armor"),
             ArmorType::Heavy => write!(f, "Heavy Armor"),
-        } fn fmt
+        } 
     }
 }
