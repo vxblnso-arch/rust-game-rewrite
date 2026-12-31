@@ -1,4 +1,4 @@
-use super::Weapon::{Attack, Value};
+use super::{Attack, ValueType as Value};
 
 pub const SWORD_ATTACKS: &[Attack] = &[
     Attack {

@@ -1,5 +1,5 @@
 use crate::data::Faction;
-use super::Weapon::{Weapon, WeaponType};
+use super::{Weapon, WeaponType};
 
 pub const WEAPONS: &[Weapon] = &[
     // Swords

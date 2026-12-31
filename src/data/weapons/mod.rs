@@ -1,6 +1,5 @@
+mod attack_list;          
 mod weapon;
-mod attacks;
-mod weaponlist;
-
+mod weapon_list;          
 pub use weapon::*;
-pub use weaponlist::*;
+pub use weapon_list::*;

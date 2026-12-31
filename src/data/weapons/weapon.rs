@@ -1,12 +1,14 @@
+use std::fmt;
+use super::attack_list::*;
 use crate::data::Faction;
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum ValueType {
     Flat(i32),
-    Percent(f32)
+    Percent(f64)
 }
 
-#[derive(Debug, Clone, Copy)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WeaponType {
     // Melee
     Sword,
@@ -40,7 +42,7 @@ pub enum WeaponType {
     Leg,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Attack {
     pub name: &'static str,
     pub cost: ValueType,
@@ -54,6 +56,7 @@ pub struct Weapon {
     pub name: &'static str,
     pub weapon_type: WeaponType,
     pub damage: i32,
+    pub speed: i32,
 }
 
 impl WeaponType {
@@ -92,6 +95,7 @@ impl WeaponType {
             Self::Glove => GLOVE_ATTACKS,
             Self::Leg => LEG_ATTACKS,
             Self::Grapple => GRAPPLE_ATTACKS,
+            _ => GLOVE_ATTACKS, // TODO: fix this bs. i just did this to silence an error.1
         }
     }
 }
@@ -101,13 +105,19 @@ impl Weapon {
         name: &'static str,
         faction: Faction,
         weapon_type: WeaponType,
-        dmg: i32,
-        spd: i32,
+        damage: i32,
+        speed: i32,
     ) -> Self {
-        Self { name, faction, weapon_type, dmg, spd }
+        Self { name, faction, weapon_type, damage, speed }
     }
 
     pub const fn attacks(&self) -> &'static [Attack] {
         self.weapon_type.attacks()
+    }
+}
+
+impl fmt::Display for Weapon {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{}", self.name)
     }
 }
