@@ -9,3 +9,9 @@ pub use armor::*;
 
 mod classes;
 pub use classes::*;
+
+mod races;
+pub use races::*;
+
+mod speed;
+pub use speed::*;

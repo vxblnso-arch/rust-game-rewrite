@@ -27,11 +27,11 @@ use crate::data::Faction;
 
 #[derive(Debug, Copy, Clone, PartialEq, Eq)]
 pub struct Race {
-    name: &'static str,
-    faction: Faction,
-    health: i32,
-    speed: i32,
-    attack: i32,
+    pub name: &'static str,
+    pub faction: Faction,
+    pub health: i32,
+    pub speed: i32,
+    pub attack: i32,
 }
 
 impl Race {
